@@ -5,14 +5,29 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
+        // ===== PASO 1-2: Producto + StockNegativoException =====
+        Producto valido = new Producto("P1", "Mouse inalambrico", 19.99, 20);
+        System.out.println("Producto valido creado: " + valido);
+
+        System.out.println("\n== Intentando crear un producto con stock negativo ==");
+        try {
+            new Producto("P5", "Auriculares", 29.99, -1);
+        } catch (StockNegativoException e) {
+            System.out.println("Error esperado: " + e.getMessage());
+        }
+        // ===== FIN PASO 1-2 =====
+
+        // TODO: descomentá este bloque completo cuando termines el Paso 3 (ver README)
+        /*
+        // ===== PASO 3: Inventario (Stream API) + ProductoDuplicadoException =====
         Inventario inventario = new Inventario();
 
-        inventario.agregar(new Producto("P1", "Mouse inalambrico", 19.99, 20));
+        inventario.agregar(valido);
         inventario.agregar(new Producto("P2", "Teclado mecanico", 49.99, 2));
         inventario.agregar(new Producto("P3", "Monitor 24 pulgadas", 249.99, 3));
         inventario.agregar(new Producto("P4", "Silla ergonomica", 189.50, 8));
 
-        System.out.println("== Busqueda por nombre (\"teclado\") ==");
+        System.out.println("\n== Busqueda por nombre (\"teclado\") ==");
         List<Producto> encontrados = inventario.buscarPorNombre("teclado");
         encontrados.forEach(System.out::println);
 
@@ -33,12 +48,7 @@ public class Main {
         } catch (ProductoDuplicadoException e) {
             System.out.println("Error esperado: " + e.getMessage());
         }
-
-        System.out.println("\n== Intentando crear un producto con stock negativo ==");
-        try {
-            new Producto("P5", "Auriculares", 29.99, -1);
-        } catch (StockNegativoException e) {
-            System.out.println("Error esperado: " + e.getMessage());
-        }
+        // ===== FIN PASO 3 =====
+        */
     }
 }
