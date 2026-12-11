@@ -30,14 +30,14 @@ public class FraudeController {
 
     @PostMapping("/fraude/evaluar")
     public ResponseEntity<EvaluacionFraudeResponse> evaluar(@Valid @RequestBody TransaccionRequest request) {
-        // TODO (Paso 6): delegá en fraudeService.evaluar(request) y devolvé
+        // TODO (Paso 6): delegá en fraudeService.evaluar(request) y devolvé (disparador PASO 5 -> POST /api/fraude/evaluar debe dar status=200)
         // ResponseEntity.ok(...). Sin lógica de negocio acá.
         throw new UnsupportedOperationException("TODO Paso 6: FraudeController.evaluar");
     }
 
     @GetMapping("/buro-credito/{dni}")
     public ResponseEntity<ScoreCrediticioResponse> consultarScore(@PathVariable String dni) {
-        // TODO (Paso 6): delegá en buroCreditoService.consultarScore(dni) y devolvé
+        // TODO (Paso 6): delegá en buroCreditoService.consultarScore(dni) y devolvé (disparador PASO 5 -> GET /api/buro-credito/{dni} debe dar status=200)
         // ResponseEntity.ok(...).
         throw new UnsupportedOperationException("TODO Paso 6: FraudeController.consultarScore");
     }

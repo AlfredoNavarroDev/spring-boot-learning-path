@@ -32,7 +32,7 @@ public class BuroCreditoService {
     @Retry(name = "buroCredito")
     @RateLimiter(name = "buroCredito")
     public ScoreCrediticioResponse consultarScore(String dni) {
-        // TODO (Paso 4): delegá en buroCreditoClient.consultar(dni). El cuerpo es
+        // TODO (Paso 4): delegá en buroCreditoClient.consultar(dni). El cuerpo es (disparador PASO 3 -> 2da consulta al mismo dni debe salir en ~0ms por cache)
         // una sola línea; toda la magia de resiliencia vive en las anotaciones de
         // arriba (@Cacheable/@CircuitBreaker/@Retry/@RateLimiter), no acá.
         throw new UnsupportedOperationException("TODO Paso 4: BuroCreditoService.consultarScore");
@@ -40,7 +40,7 @@ public class BuroCreditoService {
 
     // Firma obligatoria de Resilience4j: mismos parametros + Throwable al final.
     private ScoreCrediticioResponse scoreDeContingencia(String dni, Throwable causa) {
-        // TODO (Paso 4): devolvé ScoreCrediticioResponse.deContingencia(dni) — score
+        // TODO (Paso 4): devolvé ScoreCrediticioResponse.deContingencia(dni) — score (disparador PASO 3 -> tras varios fallos, fuente debe pasar a FALLBACK con nivelRiesgo=ALTO)
         // degradado con nivelRiesgo=ALTO, para no aprobar a ciegas si el buro no responde.
         throw new UnsupportedOperationException("TODO Paso 4: BuroCreditoService.scoreDeContingencia");
     }

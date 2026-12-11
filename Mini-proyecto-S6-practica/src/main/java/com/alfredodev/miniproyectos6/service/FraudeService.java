@@ -29,7 +29,7 @@ public class FraudeService {
     }
 
     public EvaluacionFraudeResponse evaluar(TransaccionRequest request) {
-        // TODO (Paso 5):
+        // TODO (Paso 5): (disparador PASO 4 -> caso monto excesivo debe dar RECHAZADA, caso pais bloqueado debe dar RECHAZADA)
         // 1. Armá un Transaccion a partir del request (monto, pais, hora, cliente, canal).
         // 2. Corré motorValidacion.evaluar(transaccion) para obtener las reglas disparadas.
         // 3. Consultá buroCreditoService.consultarScore(request.dni()).
@@ -39,7 +39,7 @@ public class FraudeService {
     }
 
     private String decidir(List<String> reglasDisparadas, ScoreCrediticioResponse score) {
-        // TODO (Paso 5): reglas de decisión, en este orden:
+        // TODO (Paso 5): reglas de decisión, en este orden: (disparador PASO 4 -> caso normal debe dar REVISION_MANUAL o APROBADA según nivelRiesgo)
         // - Si reglasDisparadas no está vacía -> "RECHAZADA".
         // - Si score.nivelRiesgo() es "ALTO" -> "REVISION_MANUAL" (esto también cubre
         //   el caso del fallback: si el buro no respondio, se trata como riesgo alto).

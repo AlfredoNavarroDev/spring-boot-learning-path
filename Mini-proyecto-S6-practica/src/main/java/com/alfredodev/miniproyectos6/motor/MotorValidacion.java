@@ -14,7 +14,7 @@ public class MotorValidacion {
     }
 
     public List<String> evaluar(Transaccion tx) {
-        // TODO (Paso 2): recorré `reglas` con un stream, quedate solo con las
+        // TODO (Paso 2): recorré `reglas` con un stream, quedate solo con las (disparador PASO 1 -> tx normal debe dar [], las otras 3 deben disparar su regla)
         // que fallan (r.condicion().test(tx) == true, o sea "dispara alerta")
         // y mapeá a su nombre (RegistroRegla::nombre) con .toList().
         throw new UnsupportedOperationException("TODO Paso 2: MotorValidacion.evaluar");

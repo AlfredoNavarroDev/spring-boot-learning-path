@@ -19,7 +19,7 @@ public class BuroCreditoSimuladoClient implements BuroCreditoClient {
 
     @Override
     public ScoreCrediticioResponse consultar(String dni) {
-        // TODO (Paso 3): simular la llamada real:
+        // TODO (Paso 3): simular la llamada real: (disparador PASO 2 -> ~35% de los 10 intentos deben imprimir FALLO)
         // 1. Llamá a simularLatenciaDeRed() para simular latencia de red.
         // 2. Con probabilidad PROBABILIDAD_DE_FALLO (ThreadLocalRandom.current().nextDouble() < PROBABILIDAD_DE_FALLO)
         //    lanzá new BuroCreditoNoDisponibleException("Timeout consultando el buro de credito para " + dni).
@@ -31,7 +31,7 @@ public class BuroCreditoSimuladoClient implements BuroCreditoClient {
     }
 
     private void simularLatenciaDeRed() {
-        // TODO (Paso 3): Thread.sleep con una latencia aleatoria entre 50 y 250 ms
+        // TODO (Paso 3): Thread.sleep con una latencia aleatoria entre 50 y 250 ms (disparador PASO 2 -> cada intento debe demorar 50-250ms)
         // (ThreadLocalRandom.current().nextInt(50, 250)), capturando InterruptedException
         // y volviendo a marcar el hilo interrumpido con Thread.currentThread().interrupt().
         throw new UnsupportedOperationException("TODO Paso 3: BuroCreditoSimuladoClient.simularLatenciaDeRed");
