@@ -28,12 +28,12 @@ public class AuthController {
     @PostMapping("/registro")
     public ResponseEntity<UsuarioResponse> registrar(@Valid @RequestBody RegistroRequest request) {
         // TODO (Paso 6): delegar en authService.registrar(request) y devolver 201 CREATED con el resultado
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 6: POST /api/auth/registro -> 201
     }
 
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
         // TODO (Paso 6): delegar en authService.login(request) y devolver 200 OK con el resultado
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 6: POST /api/auth/login -> 200
     }
 }

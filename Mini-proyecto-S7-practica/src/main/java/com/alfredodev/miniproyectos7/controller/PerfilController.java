@@ -16,6 +16,6 @@ public class PerfilController {
     public ResponseEntity<String> miPerfil(Principal principal) {
         // TODO (Paso 6): devolver 200 OK con "Autenticado como: " + principal.getName()
         // (principal ya viene poblado por el SecurityContext que arma el JwtAuthenticationFilter)
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 6: GET /api/perfil con token valido -> 200 "Autenticado como: ..."
     }
 }

@@ -42,7 +42,7 @@ public class AuthService {
         //    .passwordHash(passwordEncoder.encode(request.password())) - NUNCA guardar el password en texto plano
         //    .rol(ROL_POR_DEFECTO).build()
         // 3. guardar con usuarioRepository.save(...) y devolver UsuarioResponse.desde(...)
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 5: imprime el UsuarioResponse creado y el EmailDuplicadoException al repetir
     }
 
     public TokenResponse login(LoginRequest request) {
@@ -54,6 +54,6 @@ public class AuthService {
         // 2. buscar el usuario con usuarioRepository.findByEmail(request.email())
         //    .orElseThrow(() -> new IllegalStateException("Usuario autenticado pero no encontrado"))
         // 3. devolver TokenResponse.bearer(jwtService.generarAccessToken(usuario.getEmail(), usuario.getRol()))
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 5: imprime el TokenResponse y el BadCredentialsException con password incorrecta
     }
 }

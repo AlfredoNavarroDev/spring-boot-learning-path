@@ -28,6 +28,6 @@ public class SecurityConfig {
         // 4. .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class) - el
         //    filtro JWT corre antes del filtro estandar de user/password
         // 5. devolver http.build()
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 3/6: si esto rompe, el contexto ni arranca; se verifica con los curls del README (401/403 sin token, 200 con token)
     }
 }

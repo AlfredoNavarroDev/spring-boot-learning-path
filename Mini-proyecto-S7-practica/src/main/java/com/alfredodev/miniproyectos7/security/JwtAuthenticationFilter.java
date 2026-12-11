@@ -52,6 +52,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         //
         // OJO: no borres la siguiente linea ni la muevas - sin ella la cadena de filtros de Spring
         // se corta y ninguna request llega a su controller, incluso las que no requieren JWT.
-        filterChain.doFilter(request, response);
+        filterChain.doFilter(request, response); // Disparador PASO 6 (parte 2, HTTP real): sin bloque Java directo propio (necesita HttpServletRequest real) -- se verifica con GET /api/perfil
     }
 }

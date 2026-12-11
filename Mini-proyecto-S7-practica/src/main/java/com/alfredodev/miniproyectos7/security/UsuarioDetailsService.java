@@ -27,6 +27,6 @@ public class UsuarioDetailsService implements UserDetailsService {
         // 2. armar un org.springframework.security.core.userdetails.User con
         //    (usuario.getEmail(), usuario.getPasswordHash(),
         //    List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getRol())))
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 3: imprime username + authorities
     }
 }

@@ -35,29 +35,29 @@ public class JwtService {
         // 4. .expiration(new Date(System.currentTimeMillis() + accessTokenMinutes * 60_000))
         // 5. .signWith(signingKey) - firma HMAC con la clave armada en el constructor
         // 6. .compact() - serializa a String
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 2: imprime el token generado
     }
 
     public String extraerEmail(String token) {
         // TODO (Paso 2): devolver extraerClaim(token, Claims::getSubject)
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 2: imprime el email extraido del token
     }
 
     public boolean esValido(String token, String email) {
         // TODO (Paso 2): valido si extraerEmail(token) coincide con email Y el token no esta expirado
         // (extraerEmail(token).equals(email) && !estaExpirado(token))
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 2: imprime true/false segun el email
     }
 
     private boolean estaExpirado(String token) {
         // TODO (Paso 2): devolver extraerClaim(token, Claims::getExpiration).before(new Date())
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 2: usado internamente por esValido(...)
     }
 
     private <T> T extraerClaim(String token, Function<Claims, T> resolver) {
         // TODO (Paso 2): parsear y verificar la firma con
         // Jwts.parser().verifyWith(signingKey).build().parseSignedClaims(token).getPayload(),
         // y aplicar resolver.apply(claims) sobre el resultado
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // Disparador PASO 2: usado internamente por extraerEmail/esValido
     }
 }
