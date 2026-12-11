@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class NotificacionService {
 
-    // TODO (Paso 3): enviarAlerta(String mensaje)
+    // TODO (Paso 3): enviarAlerta(String mensaje) [disparador: lo dispara PASO 4-5 vía InventarioService.revisarStock]
     //   -> imprime "[NOTIFICACIÓN] " + mensaje
     public void enviarAlerta(String mensaje) {
         throw new UnsupportedOperationException("TODO: implementar enviarAlerta");

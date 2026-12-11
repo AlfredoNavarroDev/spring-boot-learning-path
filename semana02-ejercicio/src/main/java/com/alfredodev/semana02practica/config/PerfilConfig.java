@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Profile;
 @Configuration
 public class PerfilConfig {
 
-    // TODO (Paso 8): agregá dos @Bean, cada uno con su @Profile:
+    // TODO (Paso 8): agregá dos @Bean, cada uno con su @Profile: [disparador: PASO 8 imprime ctx.getBeansOfType(EntornoConfig.class) — corré con -Dspring-boot.run.profiles=dev,disparador o prod,disparador para verlo poblado]
     //   - @Bean @Profile("dev")  EntornoConfig entornoDev()  -> new EntornoConfig("dev",  "umbral estricto + datos de prueba")
     //   - @Bean @Profile("prod") EntornoConfig entornoProd() -> new EntornoConfig("prod", "umbral relajado + datos reales")
     @Bean

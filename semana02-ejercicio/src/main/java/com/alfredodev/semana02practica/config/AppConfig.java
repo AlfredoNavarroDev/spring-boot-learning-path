@@ -16,14 +16,14 @@ import java.util.Locale;
 @Configuration
 public class AppConfig {
 
-    // TODO (Paso 6): registrá un @Bean Clock que devuelva Clock.systemDefaultZone().
+    // TODO (Paso 6): registrá un @Bean Clock que devuelva Clock.systemDefaultZone(). [disparador: se instancia SIEMPRE al arrancar el contexto, sin importar el perfil — hasta que esto ande, ni el PASO 2 del disparador llega a correr]
     //   (java.time.Clock es del JDK — imposible ponerle @Component, por eso @Bean.)
     @Bean
     public Clock clock() {
         throw new UnsupportedOperationException("TODO: implementar clock()");
     }
 
-    // TODO (Paso 6): registrá un @Bean PrecioFormatter que reciba por @Value
+    // TODO (Paso 6): registrá un @Bean PrecioFormatter que reciba por @Value [disparador: PASO 6 lo usa para formatear cada precio]
     //   inventario.moneda.language e inventario.moneda.country y construya
     //   new PrecioFormatter(new Locale(language, country)).
     //   (PrecioFormatter es un POJO sin anotación; lo crea este @Bean.)

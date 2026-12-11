@@ -16,7 +16,7 @@ public class PrecioFormatter {
         this.format = NumberFormat.getCurrencyInstance(locale);
     }
 
-    // TODO (Paso 6): formatear(double precio) -> String con formato moneda.
+    // TODO (Paso 6): formatear(double precio) -> String con formato moneda. [disparador: PASO 6 lo llama por cada producto]
     public String formatear(double precio) {
         throw new UnsupportedOperationException("TODO: implementar formatear");
     }

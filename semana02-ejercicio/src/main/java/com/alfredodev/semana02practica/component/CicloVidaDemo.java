@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class CicloVidaDemo {
 
-    // TODO (Paso 7): inyectá NotificacionService por constructor (private final)
+    // TODO (Paso 7): inyectá NotificacionService por constructor (private final) [disparador: no depende de ningún bloque PASO — corre solo, al arrancar/cerrar el contexto]
     //   y agregá 3 métodos con sus logs:
     //   1. Constructor que loguea  "[CICLO DE VIDA] 1) Constructor: dependencias cableadas"
     //   2. @PostConstruct que loguea "[CICLO DE VIDA] 2) @PostConstruct: bean listo"
@@ -23,16 +23,16 @@ public class CicloVidaDemo {
 
     public CicloVidaDemo(NotificacionService notificacionService) {
         this.notificacionService = notificacionService;
-        // TODO (Paso 7): loguear "[CICLO DE VIDA] 1) Constructor: dependencias cableadas"
+        // TODO (Paso 7): loguear "[CICLO DE VIDA] 1) Constructor: dependencias cableadas" [disparador: se ve en consola ANTES de "Started ... Application"]
     }
 
     @PostConstruct
     public void init() {
-        // TODO (Paso 7): loguear "[CICLO DE VIDA] 2) @PostConstruct: bean listo"
+        // TODO (Paso 7): loguear "[CICLO DE VIDA] 2) @PostConstruct: bean listo" [disparador: se ve en consola ANTES de "Started ... Application"]
     }
 
     @PreDestroy
     public void destroy() {
-        // TODO (Paso 7): loguear "[CICLO DE VIDA] 4) @PreDestroy: liberando recursos"
+        // TODO (Paso 7): loguear "[CICLO DE VIDA] 4) @PreDestroy: liberando recursos" [disparador: se ve al final, cuando ctx.close() corre dentro del runner]
     }
 }

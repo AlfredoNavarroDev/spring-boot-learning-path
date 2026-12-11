@@ -21,12 +21,12 @@ public class ProductoService {
         this.productoRepository = productoRepository;
     }
 
-    // TODO (Paso 3): buscarPorNombre(String) -> delega al repository.
+    // TODO (Paso 3): buscarPorNombre(String) -> delega al repository. [disparador: lo usa PASO 4-5 vía InventarioService]
     public Producto buscarPorNombre(String nombre) {
         throw new UnsupportedOperationException("TODO: implementar buscarPorNombre");
     }
 
-    // TODO (Paso 3): listarTodos() -> delega al repository.
+    // TODO (Paso 3): listarTodos() -> delega al repository. [disparador: PASO 3 imprime el tamaño; PASO 6 lo recorre]
     public List<Producto> listarTodos() {
         throw new UnsupportedOperationException("TODO: implementar listarTodos");
     }

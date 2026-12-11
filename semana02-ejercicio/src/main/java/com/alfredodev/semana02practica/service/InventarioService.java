@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class InventarioService {
 
-    // TODO (Pasos 4 y 7): cableá por constructor las 4 dependencias:
+    // TODO (Pasos 4 y 7): cableá por constructor las 4 dependencias: [disparador: sin esto, PASO 4-5 y PASO 7 no arrancan]
     //   - ProductoService productoService
     //   - NotificacionService notificacionService
     //   - StockValidator stockValidator
@@ -37,13 +37,13 @@ public class InventarioService {
 
     // Sobrecarga: usa el umbral por defecto definido en application.properties.
     public ProductoStockDto revisarStock(String nombreProducto) {
-        // TODO: delegá en revisarStock(nombreProducto, umbralPorDefecto)
+        // TODO: delegá en revisarStock(nombreProducto, umbralPorDefecto) [disparador: PASO 7 lo llama]
         throw new UnsupportedOperationException("TODO: implementar revisarStock(nombreProducto)");
     }
 
     // Devuelve un DTO (no la entity cruda): el consumidor ve el estado calculado.
     public ProductoStockDto revisarStock(String nombreProducto, int umbral) {
-        // TODO (Pasos 4-5):
+        // TODO (Pasos 4-5): [disparador: PASO 4-5 lo llama con "Laptop HP" y "Impresora"]
         //   1. Producto p = productoService.buscarPorNombre(nombreProducto)
         //   2. si stockValidator.noExiste(p) -> alerta + new ProductoStockDto(nombre, 0, "NO ENCONTRADO")
         //   3. si stockValidator.estaBajo(p, umbral) -> alerta + new ProductoStockDto(p.nombre(), p.stock(), "ALERTA")
