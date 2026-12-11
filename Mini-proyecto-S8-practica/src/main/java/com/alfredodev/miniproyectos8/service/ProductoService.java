@@ -27,13 +27,14 @@ public class ProductoService {
     }
 
     public List<ProductoResponse> listar() {
-        // TODO Paso 2: productoRepository.findAll().stream().map(ProductoResponse::desde).toList()
+        // TODO Paso 2 (al correr el disparador PASO 5: devuelve la lista con el producto recien creado)
+        // productoRepository.findAll().stream().map(ProductoResponse::desde).toList()
         throw new UnsupportedOperationException("TODO");
     }
 
     @Transactional
     public ProductoResponse crear(ProductoRequest request) {
-        // TODO Paso 2:
+        // TODO Paso 2 (al correr el disparador PASO 5: devuelve ProductoResponse con id asignado)
         // Producto producto = Producto.builder().nombre(request.nombre()).stock(request.stock()).build();
         // return ProductoResponse.desde(productoRepository.save(producto));
         throw new UnsupportedOperationException("TODO");
@@ -41,7 +42,8 @@ public class ProductoService {
 
     @Transactional
     public ProductoResponse ajustarStock(Long id, int nuevoStock) {
-        // TODO Paso 2:
+        // TODO Paso 2 (al correr el disparador PASO 5: devuelve ProductoResponse con el stock ya ajustado;
+        // con un id inexistente lanza ProductoNoEncontradoException)
         // Producto producto = productoRepository.findById(id)
         //         .orElseThrow(() -> new ProductoNoEncontradoException(id));
         // producto.setStock(nuevoStock);
@@ -51,7 +53,7 @@ public class ProductoService {
 
     @Transactional
     public void eliminar(Long id) {
-        // TODO Paso 2:
+        // TODO Paso 2 (usado indirectamente por el disparador PASO 6/8 vía DELETE /api/productos/{id})
         // if (!productoRepository.existsById(id)) throw new ProductoNoEncontradoException(id);
         // productoRepository.deleteById(id);
         throw new UnsupportedOperationException("TODO");

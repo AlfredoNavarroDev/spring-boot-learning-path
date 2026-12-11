@@ -34,7 +34,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain) throws ServletException, IOException {
-        // TODO Paso 2:
+        // TODO Paso 2 (al correr el disparador PASO 2: sin token -> 403 antes de llegar al controller;
+        // con token valido -> 200, el controller recibe el request ya autenticado)
         // 1. Leer el header "Authorization"; si no viene o no empieza con "Bearer ", saltear
         //    directo al filterChain.doFilter(request, response) de abajo (no hay token que procesar).
         // 2. Sacar el token (header.substring(7)) y, dentro de un try/catch, si hay email

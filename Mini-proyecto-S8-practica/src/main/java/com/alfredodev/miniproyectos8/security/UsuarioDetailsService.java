@@ -23,7 +23,8 @@ public class UsuarioDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) {
-        // TODO Paso 2:
+        // TODO Paso 2 (al correr el disparador PASO 3: authenticationManager.authenticate(...) debe
+        // devolver autenticado=true con authorities=[ROLE_<rol>] para el usuario sembrado)
         // Usuario usuario = usuarioRepository.findByEmail(email)
         //         .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + email));
         // return new User(usuario.getEmail(), usuario.getPasswordHash(),

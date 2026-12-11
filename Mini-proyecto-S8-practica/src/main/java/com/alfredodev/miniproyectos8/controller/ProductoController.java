@@ -39,7 +39,8 @@ public class ProductoController {
     // Cualquier rol autenticado puede consultar el inventario.
     @GetMapping
     public ResponseEntity<List<ProductoResponse>> listar() {
-        // TODO Paso 3: delegar en productoService.listar() y envolver en ResponseEntity.ok(...)
+        // TODO Paso 3 (disparador PASO 6: 200 para los 5 roles, sin restriccion)
+        // delegar en productoService.listar() y envolver en ResponseEntity.ok(...)
         throw new UnsupportedOperationException("TODO");
     }
 
@@ -47,7 +48,8 @@ public class ProductoController {
     @PreAuthorize("hasAnyRole('PROPIETARIO', 'ADMINISTRADOR', 'ABASTECEDOR')")
     @PostMapping
     public ResponseEntity<ProductoResponse> crear(@Valid @RequestBody ProductoRequest request) {
-        // TODO Paso 3: delegar en productoService.crear(request) y devolver 201 CREATED con el body
+        // TODO Paso 3 (disparador PASO 6: 201 para PROPIETARIO/ADMINISTRADOR/ABASTECEDOR, 403 para VENDEDOR/TECNICO)
+        // delegar en productoService.crear(request) y devolver 201 CREATED con el body
         throw new UnsupportedOperationException("TODO");
     }
 
@@ -57,7 +59,8 @@ public class ProductoController {
     @PatchMapping("/{id}/stock")
     public ResponseEntity<ProductoResponse> ajustarStock(@PathVariable Long id,
             @Valid @RequestBody AjusteStockRequest request) {
-        // TODO Paso 3: delegar en productoService.ajustarStock(id, request.stock()) y envolver en ResponseEntity.ok(...)
+        // TODO Paso 3 (disparador PASO 6: 200 para PROPIETARIO/ADMINISTRADOR/TECNICO/ABASTECEDOR, 403 para VENDEDOR)
+        // delegar en productoService.ajustarStock(id, request.stock()) y envolver en ResponseEntity.ok(...)
         throw new UnsupportedOperationException("TODO");
     }
 
@@ -65,7 +68,8 @@ public class ProductoController {
     @PreAuthorize("hasAnyRole('PROPIETARIO', 'ADMINISTRADOR')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-        // TODO Paso 3: delegar en productoService.eliminar(id) y devolver 204 (ResponseEntity.noContent().build())
+        // TODO Paso 3 (disparador PASO 6: 204/404 para PROPIETARIO/ADMINISTRADOR, 403 para los otros 3 roles)
+        // delegar en productoService.eliminar(id) y devolver 204 (ResponseEntity.noContent().build())
         throw new UnsupportedOperationException("TODO");
     }
 }

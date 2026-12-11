@@ -20,7 +20,8 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // TODO Paso 2:
+        // TODO Paso 2 (bean instanciado SIEMPRE al arrancar el contexto: hasta completarlo la app
+        // entera no levanta, con ningun profile -- ver el comentario grande en DisparadorRunner)
         // http.csrf(csrf -> csrf.disable())
         //     .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         //     .authorizeHttpRequests(auth -> auth.requestMatchers("/api/auth/**").permitAll()

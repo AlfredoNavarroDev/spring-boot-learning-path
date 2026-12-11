@@ -33,7 +33,8 @@ public class AuthService {
 
     @Transactional
     public UsuarioResponse registrar(RegistroRequest request) {
-        // TODO Paso 2:
+        // TODO Paso 2 (al correr el disparador PASO 4: devuelve UsuarioResponse con id+email+rol;
+        // repetir el mismo email debe lanzar EmailDuplicadoException)
         // 1. si usuarioRepository.existsByEmail(request.email()) -> EmailDuplicadoException(request.email())
         // 2. armar Usuario con Usuario.builder().email(...).passwordHash(passwordEncoder.encode(request.password()))
         //    .rol(request.rol()).build()
@@ -42,7 +43,8 @@ public class AuthService {
     }
 
     public TokenResponse login(LoginRequest request) {
-        // TODO Paso 2:
+        // TODO Paso 2 (al correr el disparador PASO 4: devuelve TokenResponse con tokenType="Bearer"
+        // y un accessToken con el rol del usuario incrustado como claim)
         // 1. authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
         //        request.email(), request.password())) - dispara UsuarioDetailsService + PasswordEncoder
         // 2. buscar el Usuario por email (usuarioRepository.findByEmail(...))
