@@ -38,7 +38,7 @@ public class AuthService {
         // 2. armar Usuario con Usuario.builder().email(...).passwordHash(passwordEncoder.encode(...))
         //    .rol(request.rol()).build() (la password NUNCA se persiste en texto plano)
         // 3. guardar con usuarioRepository.save(...) y mapear con UsuarioResponse.desde(...)
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 3: debe crear el Usuario con password hasheada y rechazar email duplicado
     }
 
     public TokenResponse login(LoginRequest request) {
@@ -50,6 +50,6 @@ public class AuthService {
         //    el usuario ya autenticado
         // 3. TokenResponse.bearer(jwtService.generarAccessToken(usuario.getEmail(),
         //    usuario.getRol().name())) - el rol viaja como claim del JWT
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 3: debe autenticar y devolver el JWT con el rol como claim
     }
 }

@@ -19,7 +19,7 @@ public class SecurityBeansConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         // TODO Paso 2: return new BCryptPasswordEncoder();
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 2: debe devolver un BCryptPasswordEncoder
     }
 
     @Bean
@@ -29,12 +29,12 @@ public class SecurityBeansConfig {
         // DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         // provider.setPasswordEncoder(passwordEncoder);
         // return provider;
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 2: debe devolver un DaoAuthenticationProvider con el PasswordEncoder seteado
     }
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         // TODO Paso 2: return config.getAuthenticationManager();
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 2: debe exponer el AuthenticationManager de Spring Security
     }
 }

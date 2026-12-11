@@ -30,12 +30,12 @@ public class AuthController {
     @PostMapping("/registro")
     public ResponseEntity<UsuarioResponse> registrar(@Valid @RequestBody RegistroRequest request) {
         // TODO Paso 4: return ResponseEntity.status(HttpStatus.CREATED).body(authService.registrar(request));
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 4: POST /api/auth/registro debe devolver 201 con el UsuarioResponse
     }
 
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
         // TODO Paso 4: return ResponseEntity.ok(authService.login(request));
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 4: POST /api/auth/login debe devolver 200 con el TokenResponse
     }
 }

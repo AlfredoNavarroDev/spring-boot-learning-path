@@ -28,7 +28,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain) throws ServletException, IOException {
-        // TODO Paso 2:
+        // TODO Paso 2: disparador: debe dejar Authentication seteada en el SecurityContext cuando el JWT es válido
         // 1. leer el header "Authorization"; si no viene o no empieza con "Bearer ", seguir
         //    la cadena de filtros sin autenticar (filterChain.doFilter(request, response); return;)
         // 2. extraer el token (header.substring(7)) y, dentro de un try/catch, sacar el email

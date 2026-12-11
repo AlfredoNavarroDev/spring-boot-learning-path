@@ -27,6 +27,6 @@ public class UsuarioDetailsService implements UserDetailsService {
         //     .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + email));
         // return new User(usuario.getEmail(), usuario.getPasswordHash(),
         //     java.util.List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getRol())));
-        throw new UnsupportedOperationException("TODO");
+        throw new UnsupportedOperationException("TODO"); // disparador Paso 2: debe cargar el Usuario por email y mapear a UserDetails con ROLE_<rol>
     }
 }
