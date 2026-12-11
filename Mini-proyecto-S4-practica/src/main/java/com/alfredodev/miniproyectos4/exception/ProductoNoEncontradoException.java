@@ -6,6 +6,7 @@ public class ProductoNoEncontradoException extends RuntimeException {
     public ProductoNoEncontradoException(Long id) {
         // TODO (Paso 2): pasarle a super(...) un mensaje que incluya el id buscado,
         // ej: "No se encontro el producto con id " + id
-        super("TODO");
+        // Esperado: el disparador imprime "ProductoNoEncontradoException(99).getMessage() -> No se encontro el producto con id 99"
+        super("No se encontro el producto con id: " + id);
     }
 }

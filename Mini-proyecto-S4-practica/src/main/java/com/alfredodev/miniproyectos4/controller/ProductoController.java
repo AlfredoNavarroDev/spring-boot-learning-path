@@ -42,14 +42,16 @@ public class ProductoController {
             @RequestParam(defaultValue = "0") int pagina,
             @RequestParam(defaultValue = "10") int tamanio) {
         // TODO (Paso 4): delegar en productoService.listar(pagina, tamanio) y envolver en ResponseEntity.ok(...)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "GET /api/productos -> status=200 OK body=PaginaResponse[...]"
+        return ResponseEntity.ok(productoService.listar(pagina, tamanio));
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Obtiene un producto por id")
     public ResponseEntity<ProductoResponse> obtener(@PathVariable Long id) {
         // TODO (Paso 4): delegar en productoService.obtener(id) y envolver en ResponseEntity.ok(...)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "GET /api/productos/<id> -> status=200 OK body=ProductoResponse[...]"
+        return ResponseEntity.ok(productoService.obtener(id));
     }
 
     @PostMapping
@@ -57,7 +59,8 @@ public class ProductoController {
     public ResponseEntity<ProductoResponse> crear(@Valid @RequestBody ProductoRequest request) {
         // TODO (Paso 4): delegar en productoService.crear(request) y devolver 201 CREATED con el body
         // (ResponseEntity.status(HttpStatus.CREATED).body(...))
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "POST /api/productos -> status=201 CREATED body=ProductoResponse[id=<n>, ...]"
+        return ResponseEntity.status(HttpStatus.CREATED).body(productoService.crear(request));
     }
 
     @PutMapping("/{id}")
@@ -65,13 +68,16 @@ public class ProductoController {
     public ResponseEntity<ProductoResponse> actualizar(@PathVariable Long id,
             @Valid @RequestBody ProductoRequest request) {
         // TODO (Paso 4): delegar en productoService.actualizar(id, request) y envolver en ResponseEntity.ok(...)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "PUT /api/productos/<id> -> status=200 OK body=ProductoResponse[..., precio=720.00]"
+        return ResponseEntity.ok(productoService.actualizar(id, request));
     }
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Elimina un producto")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         // TODO (Paso 4): delegar en productoService.eliminar(id) y devolver 204 (ResponseEntity.noContent().build())
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "DELETE /api/productos/<id> -> status=204 NO_CONTENT"
+        productoService.eliminar(id);
+        return ResponseEntity.noContent().build();
     }
 }

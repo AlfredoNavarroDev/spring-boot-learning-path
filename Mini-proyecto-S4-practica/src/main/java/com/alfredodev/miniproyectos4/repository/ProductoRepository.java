@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
+import com.alfredodev.miniproyectos4.exception.ProductoNoEncontradoException;
 import org.springframework.stereotype.Repository;
 
 import com.alfredodev.miniproyectos4.domain.Producto;
@@ -22,33 +23,46 @@ public class ProductoRepository {
 
     public List<Producto> findAll() {
         // TODO (Paso 3): devolver una copia inmutable de los valores del mapa (List.copyOf(almacen.values()))
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: tras el Paso 3, el disparador imprime "listar(0,10) -> total=2 contenido=[...]"
+        return List.copyOf(almacen.values());
     }
 
     public Optional<Producto> findById(Long id) {
         // TODO (Paso 3): buscar en el mapa y envolver el resultado en Optional (Optional.ofNullable)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: tras el Paso 3, el disparador imprime "obtener(<id>) -> ProductoResponse[...]"
+        return Optional.ofNullable(almacen.get(id));
     }
 
     public boolean existsByNombre(String nombre) {
-        // TODO (Paso 3): chequeo de duplicado - recorrer los valores del mapa y comparar
-        // p.getNombre() ignorando mayusculas/minusculas (equalsIgnoreCase)
-        throw new UnsupportedOperationException("TODO");
+        return almacen.values().stream()
+                .anyMatch(p -> p.getNombre().equalsIgnoreCase(nombre));
     }
 
     public Producto save(Producto producto) {
-        // TODO (Paso 3): si producto.getId() es null, asignarle un id nuevo con secuenciaId.incrementAndGet();
-        // despues guardarlo en el mapa (almacen.put) y devolverlo
-        throw new UnsupportedOperationException("TODO");
+        if (producto.getId() == null) {
+            producto.setId(secuenciaId.incrementAndGet());
+        }
+        almacen.put(producto.getId(), producto);
+        return producto;
     }
 
     public boolean existsById(Long id) {
         // TODO (Paso 3): chequear si el mapa contiene la key (almacen.containsKey)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: tras el Paso 3, eliminar(id inexistente) en el disparador lanza ProductoNoEncontradoException
+        try {
+            return almacen.containsKey(id);
+        } catch (Exception e) {
+            throw new ProductoNoEncontradoException(id);
+        }
     }
 
     public void deleteById(Long id) {
         // TODO (Paso 3): eliminar del mapa (almacen.remove)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: tras el Paso 3, obtener(id eliminado) en el disparador lanza ProductoNoEncontradoException
+        try {
+            almacen.remove(id);
+        } catch (Exception e) {
+            throw new ProductoNoEncontradoException(id);
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.alfredodev.miniproyectos4.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -31,12 +32,23 @@ public class ProductoService {
         // 2. calcular "desde"/"hasta" a partir de pagina*tamanio, sin pasarse del size() de la lista
         // 3. mapear el subList a ProductoResponse::desde
         // 4. devolver un new PaginaResponse<>(contenido, pagina, tamanio, todos.size())
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "listar(0,10) -> total=2 contenido=[ProductoResponse[...], ...]"
+        List<Producto> todosProductos = productoRepository.findAll();
+        int desde = Math.min(pagina * tamanio, todosProductos.size());
+        int hasta = Math.min(desde + tamanio, todosProductos.size());
+
+        List<ProductoResponse> contenido = todosProductos.subList(desde, hasta).stream()
+                .map(ProductoResponse::desde)
+                .toList();
+
+        return  new PaginaResponse<>(contenido, pagina,tamanio, todosProductos.size());
     }
 
     public ProductoResponse obtener(Long id) {
         // TODO (Paso 3): buscar por id con buscarOFallar(id) y mapear a ProductoResponse.desde(...)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "obtener(<id>) -> ProductoResponse[id=<id>, nombre=Teclado mecanico, ...]"
+        Producto producto = buscarOFallar(id);
+        return ProductoResponse.desde(producto);
     }
 
     public ProductoResponse crear(ProductoRequest request) {
@@ -45,25 +57,49 @@ public class ProductoService {
         //    lanzar new ProductoDuplicadoException(request.nombre())
         // 2. armar un Producto con Producto.builder()... a partir del request
         // 3. guardarlo con productoRepository.save(...) y devolver ProductoResponse.desde(...)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "crear(Teclado) -> ProductoResponse[id=1, ...]" y, al reintentar
+        // con el mismo nombre, "crear(nombre duplicado) -> lanzo ProductoDuplicadoException: ..."
+        if(productoRepository.existsByNombre(request.nombre())){
+            throw new ProductoDuplicadoException(request.nombre());
+        }
+        Producto producto = Producto.builder()
+                .nombre(request.nombre())
+                .categoria(request.categoria())
+                .precio(request.precio())
+                .stock(request.stock())
+                .build();
+
+        productoRepository.save(producto);
+        return ProductoResponse.desde(producto);
     }
 
     public ProductoResponse actualizar(Long id, ProductoRequest request) {
         // TODO (Paso 3): buscar el existente con buscarOFallar(id), pisar sus campos con los del request
         // (setNombre/setCategoria/setPrecio/setStock), guardar con productoRepository.save(...)
         // y devolver ProductoResponse.desde(...)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "actualizar(<id>) -> ProductoResponse[..., precio=85.00, stock=28]"
+        Producto producto = buscarOFallar(id);
+        producto.setNombre(request.nombre());
+        producto.setCategoria(request.categoria());
+        producto.setPrecio(request.precio());
+        producto.setStock(request.stock());
+        productoRepository.save(producto);
+        return ProductoResponse.desde(producto);
     }
 
     public void eliminar(Long id) {
         // TODO (Paso 3): validar que exista con buscarOFallar(id) (para tirar 404 si no) y despues
         // borrar con productoRepository.deleteById(id)
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: el disparador imprime "eliminar(<id>) -> ok" y luego, al reintentar obtener(<id>),
+        // "obtener(id eliminado) -> lanzo ProductoNoEncontradoException: ..."
+        buscarOFallar(id);
+        productoRepository.deleteById(id);
     }
 
     private Producto buscarOFallar(Long id) {
         // TODO (Paso 3): buscar por id con productoRepository.findById(id) y si no existe,
         // orElseThrow(() -> new ProductoNoEncontradoException(id))
-        throw new UnsupportedOperationException("TODO");
+        // Esperado: sustenta obtener/actualizar/eliminar del Paso 3 -- ver los TODO de esos tres metodos
+        return productoRepository.findById(id).orElseThrow(()  -> new ProductoNoEncontradoException(id));
     }
 }
