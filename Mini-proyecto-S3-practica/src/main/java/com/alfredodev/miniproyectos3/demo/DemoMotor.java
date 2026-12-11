@@ -1,5 +1,6 @@
 package com.alfredodev.miniproyectos3.demo;
 
+import com.alfredodev.miniproyectos3.funcional.ComposicionPredicados;
 import com.alfredodev.miniproyectos3.modelo.Cliente;
 import com.alfredodev.miniproyectos3.modelo.Transaccion;
 import com.alfredodev.miniproyectos3.motor.MotorValidacion;
@@ -10,10 +11,12 @@ import com.alfredodev.miniproyectos3.streams.ReporteTransacciones;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 
 /**
- * Punto de entrada: corre 10 transacciones contra el motor y muestra, además,
- * la Stream API (total por cliente) y {@code Optional} en acción.
+ * Disparador: corre cada Paso ya implementado contra el mismo historial de 10
+ * transacciones. Arranca con solo el bloque PASO 2 activo — descomentá el
+ * resto a medida que completes cada Paso (ver README).
  */
 public class DemoMotor {
 
@@ -21,27 +24,7 @@ public class DemoMotor {
         CatalogoClientes catalogo = catalogo();
         List<Transaccion> historial = historial();
 
-        MotorValidacion motor = new MotorValidacion(
-                ReglasFraude.montoSobreLimite(),
-                ReglasFraude.paisBloqueado(),
-                ReglasFraude.horarioInusual(),
-                ReglasFraude.velocityCheck(historial));
-
-        System.out.println("===== MOTOR DE VALIDACIÓN (10 transacciones) =====");
-        for (Transaccion tx : historial) {
-            List<String> motivos = motor.evaluar(tx);
-            System.out.printf("%-8s | %-4s | %8.2f | %s%n",
-                    tx.cliente(), tx.pais(), tx.monto(),
-                    motivos.isEmpty() ? "APROBADA" : "RECHAZADA: " + motivos);
-        }
-
-        System.out.println();
-        System.out.println("===== STREAM API: total por cliente =====");
-        Map<String, Double> totales = ReporteTransacciones.totalPorCliente(historial);
-        totales.forEach((cliente, total) ->
-                System.out.printf("%-8s -> %.2f%n", cliente, total));
-
-        System.out.println();
+        // ===== PASO 2: Optional (CatalogoClientes.buscar) =====
         System.out.println("===== OPTIONAL: catálogo de clientes =====");
         System.out.println("buscar(\"María\") -> " + catalogo.buscar("María")
                 .map(c -> c.nombre() + (c.esVip() ? " (VIP)" : ""))
@@ -49,6 +32,49 @@ public class DemoMotor {
         System.out.println("buscar(\"Nadie\") -> " + catalogo.buscar("Nadie")
                 .map(Cliente::nombre)
                 .orElse("No encontrado"));
+        // ===== FIN PASO 2 =====
+
+        // TODO: descomentá este bloque completo cuando termines los Pasos 4 y 5 (ver README)
+        /*
+        // ===== PASO 4-5: MotorValidacion + ReglasFraude =====
+        MotorValidacion motor = new MotorValidacion(
+                ReglasFraude.montoSobreLimite(),
+                ReglasFraude.paisBloqueado(),
+                ReglasFraude.horarioInusual(),
+                ReglasFraude.velocityCheck(historial));
+
+        System.out.println();
+        System.out.println("===== MOTOR DE VALIDACIÓN (10 transacciones) =====");
+        for (Transaccion tx : historial) {
+            List<String> motivos = motor.evaluar(tx);
+            System.out.printf("%-8s | %-4s | %8.2f | %s%n",
+                    tx.cliente(), tx.pais(), tx.monto(),
+                    motivos.isEmpty() ? "APROBADA" : "RECHAZADA: " + motivos);
+        }
+        // ===== FIN PASO 4-5 =====
+        */
+
+        // TODO: descomentá este bloque completo cuando termines el Paso 3 (requiere también los Pasos 4-5 ya hechos, ver README)
+        /*
+        // ===== PASO 3: ComposicionPredicados.alertaManual =====
+        Predicate<Transaccion> alerta = ComposicionPredicados.alertaManual(catalogo);
+        Transaccion sospechosa = historial.get(1); // Carlos, 12000, PE
+        System.out.println();
+        System.out.println("===== PREDICATE COMPUESTO: alertaManual =====");
+        System.out.println(sospechosa.cliente() + " dispara alerta? -> " + alerta.test(sospechosa));
+        // ===== FIN PASO 3 =====
+        */
+
+        // TODO: descomentá este bloque completo cuando termines el Paso 6 (ver README)
+        /*
+        // ===== PASO 6: ReporteTransacciones (Stream API) =====
+        System.out.println();
+        System.out.println("===== STREAM API: total por cliente =====");
+        Map<String, Double> totales = ReporteTransacciones.totalPorCliente(historial);
+        totales.forEach((cliente, total) ->
+                System.out.printf("%-8s -> %.2f%n", cliente, total));
+        // ===== FIN PASO 6 =====
+        */
     }
 
     private static CatalogoClientes catalogo() {
